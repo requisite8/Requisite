@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requisite Focus</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="/static/style.css?v=5">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand">focusOs</div>
+            <div class="profile-chip">requisite8</div>
+        </header>
+
+        <main class="content">
+            <section id="tab-focus" class="tab-content active">
+                <h2>Фокус</h2>
+
+                <div class="stats-row">
+                    <button class="pill-btn">Вся музыка <span>⌄</span></button>
+                    <div class="stat-box">
+                        <div class="stat-title">сегодня</div>
+                        <div id="stat-today" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-title">за неделю</div>
+                        <div id="stat-week" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-title">trial остаток</div>
+                        <div class="stat-value">1м</div>
+                    </div>
+                </div>
+
+                <div class="task-row">
+                    <input id="focus-task-input" type="text" placeholder="над чем работаем?" maxlength="120">
+                    <button id="focus-category-btn" class="chip-btn" type="button">Deep Work</button>
+                </div>
+
+                <div class="timer-card">
+                    <div class="timer-head">
+                        <div class="mode-pill"><span class="dot"></span> В режиме GOD MODE</div>
+                        <button id="timer-type-btn" class="chip-btn" type="button">Секундомер <span>⌄</span></button>
+                    </div>
+
+                    <div id="timer-menu" class="menu hidden">
+                        <button class="menu-item active" data-mode="stopwatch" data-seconds="0">Секундомер</button>
+                        <button class="menu-item" data-mode="countdown" data-seconds="900">15 мин</button>
+                        <button class="menu-item" data-mode="countdown" data-seconds="1500">25 мин</button>
+                        <button class="menu-item" data-mode="countdown" data-seconds="2700">45 мин</button>
+                        <button class="menu-item" data-mode="countdown" data-seconds="3600">60 мин</button>
+                        <button class="menu-item" data-mode="countdown" data-seconds="5400">90 мин</button>
+                        <button class="menu-item" data-mode="custom" data-seconds="0">Своё</button>
+                    </div>
+
+                    <div class="timer-circle-wrap">
+                        <div class="timer-circle">
+                            <div id="timer-value" class="timer-value">0:00</div>
+                        </div>
+                    </div>
+
+                    <div class="timer-actions">
+                        <button id="timer-start-btn" class="action-btn primary" type="button">Старт</button>
+                        <button id="timer-reset-btn" class="action-btn" type="button">Сбросить</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-music" class="tab-content">
+                <h2>Музыка</h2>
+                <p>Тут будет музыка для фокуса.</p>
+            </section>
+
+            <section id="tab-stats" class="tab-content">
+                <h2>Статистика</h2>
+                <p>Тут будет детальная аналитика.</p>
+            </section>
+
+            <section id="tab-profile" class="tab-content">
+                <h2>Профиль</h2>
+                <p>Тут будут настройки профиля.</p>
+            </section>
+        </main>
+
+        <nav class="bottom-nav">
+            <button class="nav-btn active" onclick="showTab('focus', this)">
+                <span class="nav-icon">◉</span>
+                <span class="nav-label">Фокус</span>
+            </button>
+            <button class="nav-btn" onclick="showTab('music', this)">
+                <span class="nav-icon">♫</span>
+                <span class="nav-label">Музыка</span>
+            </button>
+            <button class="nav-btn" onclick="showTab('stats', this)">
+                <span class="nav-icon">▥</span>
+                <span class="nav-label">Статистика</span>
+            </button>
+            <button class="nav-btn" onclick="showTab('profile', this)">
+                <span class="nav-icon">◌</span>
+                <span class="nav-label">Профиль</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="/static/app.js?v=5"></script>
+</body>
+</html>
